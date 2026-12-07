@@ -9,6 +9,7 @@ public class DiscountCalculator {
     public DiscountCalculator() {
         registerPolicy("REGULAR", new RegularDiscountPolicy());
         registerPolicy("PREMIUM", new PremiumDiscountPolicy());
+        registerPolicy("VIP", new VipDiscountPolicy());
     }
 
     public void registerPolicy(String customerType, DiscountPolicy policy) {

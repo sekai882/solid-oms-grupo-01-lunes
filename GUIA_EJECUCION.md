@@ -83,6 +83,13 @@ java -cp out OrderManagementTest
 
 La clase `OrderManagementTest` utiliza Java puro. Cada comprobación exitosa imprime `PASS`; una comprobación fallida lanza `AssertionError` y detiene la ejecución. No requiere JUnit ni activar `-ea`.
 
+Compila y ejecuta la prueba de políticas de descuento OCP, incluida la política VIP y una política registrada dinámicamente:
+
+```sh
+javac -cp out -d out -sourcepath src test/OcpDiscountTest.java
+java -cp out OcpDiscountTest
+```
+
 | Prueba | Comportamiento esperado |
 |---|---|
 | Regular discount | Total de 9500 centavos |

@@ -21,7 +21,7 @@ comportamiento funcional.
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
 | SRP | OrderService mezclaba la coordinación del procesamiento de pedidos con la generación de facturas y el armado/envío de notificaciones de confirmación. | Se extrajo la generación de facturas a `InvoiceGenerator` y el envío de notificaciones de confirmación a `OrderNotifier`, dejando en `OrderService` únicamente la coordinación del pedido. | El formato de las facturas y el contenido o canal de las notificaciones pueden modificarse de forma independiente sin afectar a `OrderService`. |
-| OCP       |                        |                       |                    |
+| OCP | `DiscountCalculator` contenía decisiones por tipo de cliente, por lo que añadir un descuento requería modificar su lógica. | Se delega el cálculo en implementaciones de `DiscountPolicy`, registradas por tipo en un `Map`; una política por defecto cubre tipos desconocidos. | Se agregan o reemplazan descuentos mediante registro de políticas, sin modificar la lógica estable de cálculo. |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
 | DIP       |                        |                       |                    |
@@ -30,11 +30,11 @@ comportamiento funcional.
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
-| Descuento VIP del 20 % | |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
+| Descuento VIP del 20 % | PASS |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
 | Funcionamiento con un repositorio alternativo | |
 
 ## 5. Conclusión grupal
