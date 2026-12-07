@@ -1,4 +1,9 @@
 public class DeferredPayment extends Payment {
-    // Deferred orders collect nothing today.
-    public long pay(long amountCents) { return 0; }
+    @Override
+    public long pay(long amountCents) {
+        if (amountCents < 0) {
+            throw new IllegalArgumentException("Amount must be non-negative: " + amountCents);
+        }
+        return 0L;
+    }
 }

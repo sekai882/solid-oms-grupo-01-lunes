@@ -90,6 +90,13 @@ javac -cp out -d out -sourcepath src test/OcpDiscountTest.java
 java -cp out OcpDiscountTest
 ```
 
+Compila y ejecuta la prueba de sustituibilidad de pagos LSP (cobro inmediato, pago diferido, sustitución polimórfica y validación de montos negativos):
+
+```sh
+javac -cp out -d out -sourcepath src test/LspPaymentTest.java
+java -cp out LspPaymentTest
+```
+
 | Prueba | Comportamiento esperado |
 |---|---|
 | Regular discount | Total de 9500 centavos |
