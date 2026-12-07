@@ -97,6 +97,13 @@ javac -cp out -d out -sourcepath src test/LspPaymentTest.java
 java -cp out LspPaymentTest
 ```
 
+Compila y ejecuta la prueba de segregación de notificaciones ISP (facturas, confirmación por correo y verificación de contratos segregados):
+
+```sh
+javac -cp out -d out -sourcepath src test/IspNotificationTest.java
+java -cp out IspNotificationTest
+```
+
 | Prueba | Comportamiento esperado |
 |---|---|
 | Regular discount | Total de 9500 centavos |
