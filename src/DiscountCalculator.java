@@ -1,11 +1,26 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
 public class DiscountCalculator {
+    private final Map<String, DiscountPolicy> policies = new HashMap<>();
+    private final DiscountPolicy defaultPolicy = new NoDiscountPolicy();
+
+    public DiscountCalculator() {
+        registerPolicy("REGULAR", new RegularDiscountPolicy());
+        registerPolicy("PREMIUM", new PremiumDiscountPolicy());
+    }
+
+    public void registerPolicy(String customerType, DiscountPolicy policy) {
+        policies.put(
+            Objects.requireNonNull(customerType, "customerType"),
+            Objects.requireNonNull(policy, "policy")
+        );
+    }
+
     public long finalAmount(Order order) {
-        int percentage = 0;
-        if (order.getCustomerType().equals("REGULAR")) {
-            percentage = 5;
-        } else if (order.getCustomerType().equals("PREMIUM")) {
-            percentage = 10;
-        }
-        return order.getTotalCents() - order.getTotalCents() * percentage / 100;
+        return policies
+            .getOrDefault(order.getCustomerType(), defaultPolicy)
+            .calculateFinalAmount(order.getTotalCents());
     }
 }
