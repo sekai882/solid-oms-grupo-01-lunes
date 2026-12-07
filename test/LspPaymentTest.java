@@ -17,7 +17,7 @@ public class LspPaymentTest {
     }
 
     public static void main(String[] args) {
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository());
 
         Order immediateOrder = new Order("L1", 10000, "OTHER");
         long immediateCollected = service.processOrder(immediateOrder, new CreditCardPayment());

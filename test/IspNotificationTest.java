@@ -32,7 +32,7 @@ public class IspNotificationTest {
     }
 
     public static void main(String[] args) {
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository());
 
         long[] collected1 = new long[1];
         String out1 = captureStdout(() ->

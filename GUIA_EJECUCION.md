@@ -104,6 +104,13 @@ javac -cp out -d out -sourcepath src test/IspNotificationTest.java
 java -cp out IspNotificationTest
 ```
 
+Compila y ejecuta la prueba de inversión de dependencias DIP con repositorio en memoria y repositorio alternativo (`ListOrderRepository`):
+
+```sh
+javac -cp out -d out -sourcepath src test/DipRepositoryTest.java
+java -cp out DipRepositoryTest
+```
+
 | Prueba | Comportamiento esperado |
 |---|---|
 | Regular discount | Total de 9500 centavos |
